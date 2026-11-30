@@ -20,4 +20,5 @@ links:
   Paper: https://arxiv.org/abs/2611.23499
   Code: https://github.com/MAGICLAB-NUS/BiCAT
   Website: https://magiclab-nus.github.io/BiCAT/
+  Models: https://huggingface.co/MAGIClab1224/BiCAT-tokenizer
 ---
