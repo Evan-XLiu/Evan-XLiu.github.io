@@ -100,6 +100,10 @@ education_zh:
   date: 2022年8月 - 2026年7月
 
 experience:
+- name: AgiBot
+  logo: /assets/images/badges/AgiBot.png
+  position: Omni-Modal Foundation Model Intern
+  date: Dec. 2026 - Present
 - name: MAGIC Lab, NUS
   logo: /assets/images/badges/MAGIC1.png
   position: Research Intern
@@ -122,6 +126,10 @@ experience:
   date: Jan. 2025 - Mar. 2025
 
 experience_zh:
+- name: 智元机器人
+  logo: /assets/images/badges/AgiBot.png
+  position: 全模态基础模型实习生
+  date: 2026年12月 - 至今
 - name: 新加坡国立大学 MAGIC Lab
   logo: /assets/images/badges/MAGIC1.png
   position: 科研实习生
