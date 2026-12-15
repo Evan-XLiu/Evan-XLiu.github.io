@@ -11,5 +11,6 @@ pages:
   url: /publications
 # - name: Blog
 #   url: /blog
-- name: Showcase
-  url: /showcase
+# Showcase is hidden from the navbar for now; uncomment to show it again.
+# - name: Showcase
+#   url: /showcase

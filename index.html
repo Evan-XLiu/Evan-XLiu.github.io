@@ -35,5 +35,9 @@ navbar_title: Home
         publications=pubs
         %}
         {% endif %}
+
+        {% if site.data.profile.misc %}
+        {% include widgets/misc_card.html %}
+        {% endif %}
     </div>
 </div>

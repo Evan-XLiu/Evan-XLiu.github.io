@@ -1,0 +1,63 @@
+# Photography page (/photography/)
+# To add a photo: put an image (ideally <= 2000px on the long edge) in /assets/images/photography/
+# and add an entry under `photos`. `place` must match a `slug` under `places`.
+# `featured: true` photos appear in the hero collage (the first three are used).
+
+places:
+  - slug: tokyo
+    name: Tokyo
+    name_zh: 东京
+  - slug: hong-kong
+    name: Hong Kong
+    name_zh: 香港
+  - slug: england
+    name: England
+    name_zh: 英格兰
+
+photos:
+  - src: /assets/images/photography/tokyo-skytree-rainbow.jpg
+    place: tokyo
+    title: Tokyo Skytree
+    title_zh: 东京晴空塔
+    caption: A lucky day under the rainbow.
+    caption_zh: 彩虹下的幸运一天。
+    featured: true
+
+  - src: /assets/images/photography/hk-victoria-harbour.jpg
+    place: hong-kong
+    title: Victoria Harbour
+    title_zh: 维多利亚港
+    featured: true
+
+  - src: /assets/images/photography/tokyo-tower-night.jpg
+    place: tokyo
+    title: Tokyo Tower at Night
+    title_zh: 夜色中的东京塔
+    featured: true
+
+  - src: /assets/images/photography/hk-maclehose-trail.jpg
+    place: hong-kong
+    title: MacLehose Trail
+    title_zh: 麦理浩径
+    caption: A perfect hiking trail.
+    caption_zh: 一条完美的徒步路线。
+
+  - src: /assets/images/photography/tokyo-shibuya-night.jpg
+    place: tokyo
+    title: Shibuya Sky
+    title_zh: 涩谷 Sky
+
+  - src: /assets/images/photography/uk-seven-sisters.jpg
+    place: england
+    title: Seven Sisters Cliffs
+    title_zh: 七姐妹白崖
+
+  - src: /assets/images/photography/tokyo-tower-day.jpg
+    place: tokyo
+    title: Tokyo Tower by Day
+    title_zh: 白天的东京塔
+
+  - src: /assets/images/photography/tokyo-street.jpg
+    place: tokyo
+    title: Golden Hour Street
+    title_zh: 黄昏街角

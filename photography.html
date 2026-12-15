@@ -1,0 +1,175 @@
+---
+layout: default
+title : Photography
+title_zh: 摄影
+navbar_title: Photography
+container_class: container-xl
+permalink: /photography/
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/photography.css' | relative_url }}">
+
+{% assign photos = site.data.photography.photos %}
+{% assign places = site.data.photography.places %}
+{% assign featured = photos | where: "featured", true %}
+
+<div class="ph-page">
+
+    <!-- Hero: intro text on the left, a small collage of featured photos on the right -->
+    <section class="ph-hero">
+        <div class="ph-hero-text">
+            <p class="ph-kicker"><i class="fas fa-camera-retro mr-2"></i><span class="lang-en">Photography</span><span class="lang-zh" lang="zh-CN">摄影</span></p>
+            <h1 class="ph-title">
+                <span class="lang-en">Moments<br><em>&amp;</em> Places</span>
+                <span class="lang-zh ph-title-zh" lang="zh-CN">光影与旅途</span>
+            </h1>
+            <p class="ph-intro">
+                <span class="lang-en">I take photos for fun, from everyday moments to landscapes I discover while traveling. This is a small collection of the people, places, and light I have met along the way.</span>
+                <span class="lang-zh" lang="zh-CN">我喜欢随手拍照，从日常的点滴瞬间到旅途中偶遇的风景。这里收藏着我一路上遇见的人、地方与光。</span>
+            </p>
+            <div class="ph-stats">
+                <div><strong>{{ photos | size }}</strong><span class="lang-en">photos</span><span class="lang-zh" lang="zh-CN">张照片</span></div>
+                <div><strong>{{ places | size }}</strong><span class="lang-en">places</span><span class="lang-zh" lang="zh-CN">个地方</span></div>
+            </div>
+            <a class="ph-explore" href="#ph-gallery"><span class="lang-en">Explore the gallery</span><span class="lang-zh" lang="zh-CN">浏览摄影集</span> <i class="fas fa-arrow-down ml-1"></i></a>
+        </div>
+
+        <div class="ph-collage" aria-hidden="true">
+            {% for photo in featured limit: 3 %}
+            <figure class="ph-collage-card ph-collage-{{ forloop.index }}">
+                <img src="{{ photo.src | relative_url }}" alt="">
+            </figure>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Filters by place -->
+    <nav class="ph-filters" id="ph-gallery" aria-label="Filter photos by place">
+        <button type="button" class="active" data-filter="all"><span class="lang-en">All</span><span class="lang-zh" lang="zh-CN">全部</span><sup>{{ photos | size }}</sup></button>
+        {% for place in places %}
+        {% assign place_photos = photos | where: "place", place.slug %}
+        <button type="button" data-filter="{{ place.slug }}"><span class="lang-en">{{ place.name }}</span><span class="lang-zh" lang="zh-CN">{{ place.name_zh | default: place.name }}</span><sup>{{ place_photos | size }}</sup></button>
+        {% endfor %}
+    </nav>
+
+    <!-- Masonry gallery -->
+    <div class="ph-grid">
+        {% for photo in photos %}
+        {% assign place = places | where: "slug", photo.place | first %}
+        <figure class="ph-item" data-place="{{ photo.place }}" tabindex="0" role="button"
+                data-src="{{ photo.src | relative_url }}"
+                data-title="{{ photo.title | escape }}" data-title-zh="{{ photo.title_zh | default: photo.title | escape }}"
+                data-caption="{{ photo.caption | escape }}" data-caption-zh="{{ photo.caption_zh | default: photo.caption | escape }}"
+                data-place-name="{{ place.name | escape }}" data-place-name-zh="{{ place.name_zh | default: place.name | escape }}">
+            <img src="{{ photo.src | relative_url }}" alt="{{ photo.title | escape }}" loading="lazy">
+            <figcaption>
+                <span class="ph-item-place"><i class="fas fa-map-marker-alt mr-1"></i><span class="lang-en">{{ place.name }}</span><span class="lang-zh" lang="zh-CN">{{ place.name_zh | default: place.name }}</span></span>
+                <strong><span class="lang-en">{{ photo.title }}</span><span class="lang-zh" lang="zh-CN">{{ photo.title_zh | default: photo.title }}</span></strong>
+            </figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+
+    <p class="ph-more"><i class="fas fa-camera"></i><span class="lang-en">More photos on the way…</span><span class="lang-zh" lang="zh-CN">更多照片，敬请期待…</span></p>
+</div>
+
+<!-- Lightbox -->
+<div class="ph-lightbox" id="ph-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="ph-lb-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button type="button" class="ph-lb-nav ph-lb-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <figure class="ph-lb-figure">
+        <img class="ph-lb-img" src="" alt="">
+        <figcaption class="ph-lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="ph-lb-nav ph-lb-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+    <div class="ph-lb-counter"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.ph-item'));
+    var buttons = document.querySelectorAll('.ph-filters button');
+
+    // Fade photos in as they scroll into view.
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+        }, {rootMargin: '0px 0px -40px 0px'});
+        items.forEach(function (item) { io.observe(item); });
+    } else {
+        items.forEach(function (item) { item.classList.add('is-visible'); });
+    }
+
+    // Filter by place.
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var f = btn.dataset.filter;
+            buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+            items.forEach(function (item) {
+                var show = f === 'all' || item.dataset.place === f;
+                item.classList.toggle('is-hidden', !show);
+                if (show) item.classList.add('is-visible');
+            });
+        });
+    });
+
+    // Lightbox.
+    var lb = document.getElementById('ph-lightbox');
+    var lbImg = lb.querySelector('.ph-lb-img');
+    var lbCap = lb.querySelector('.ph-lb-caption');
+    var lbCount = lb.querySelector('.ph-lb-counter');
+    var current = [], index = 0;
+
+    function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+    function show(i) {
+        index = (i + current.length) % current.length;
+        var d = current[index].dataset;
+        lbImg.classList.remove('is-loaded');
+        lbImg.onload = function () { lbImg.classList.add('is-loaded'); };
+        lbImg.src = d.src;
+        lbImg.alt = d.title;
+        lbCap.innerHTML =
+            '<span class="ph-lb-place"><i class="fas fa-map-marker-alt mr-1"></i><span class="lang-en">' + esc(d.placeName) + '</span><span class="lang-zh" lang="zh-CN">' + esc(d.placeNameZh) + '</span></span>' +
+            '<strong><span class="lang-en">' + esc(d.title) + '</span><span class="lang-zh" lang="zh-CN">' + esc(d.titleZh) + '</span></strong>' +
+            (d.caption ? '<span class="ph-lb-text"><span class="lang-en">' + esc(d.caption) + '</span><span class="lang-zh" lang="zh-CN">' + esc(d.captionZh) + '</span></span>' : '');
+        lbCount.textContent = (index + 1) + ' / ' + current.length;
+    }
+    function open(item) {
+        current = items.filter(function (it) { return !it.classList.contains('is-hidden'); });
+        lb.hidden = false;
+        document.body.classList.add('ph-no-scroll');
+        requestAnimationFrame(function () { lb.classList.add('is-open'); });
+        show(current.indexOf(item));
+    }
+    function close() {
+        lb.classList.remove('is-open');
+        document.body.classList.remove('ph-no-scroll');
+        setTimeout(function () { lb.hidden = true; lbImg.src = ''; }, 250);
+    }
+
+    items.forEach(function (item) {
+        item.addEventListener('click', function () { open(item); });
+        item.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); } });
+    });
+    lb.querySelector('.ph-lb-close').addEventListener('click', close);
+    lb.querySelector('.ph-lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(index - 1); });
+    lb.querySelector('.ph-lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(index + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('ph-lb-figure')) close(); });
+    document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(index - 1);
+        else if (e.key === 'ArrowRight') show(index + 1);
+    });
+
+    // Swipe on touch screens.
+    var startX = null;
+    lb.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, {passive: true});
+    lb.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+        startX = null;
+    });
+});
+</script>

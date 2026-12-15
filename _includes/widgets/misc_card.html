@@ -1,0 +1,7 @@
+<div class="my-3 bg-white shadow-sm rounded-xl">
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-drum"></i> {% include i18n.html key="misc" %}</h6>
+    <div class="px-3 pt-3 pb-1" style="font-size: 0.885rem;">
+        <div class="lang-en">{{ site.data.profile.misc }}</div>
+        <div class="lang-zh" lang="zh-CN">{{ site.data.profile.misc_zh | default: site.data.profile.misc }}</div>
+    </div>
+</div>
