@@ -61,3 +61,20 @@ photos:
     place: tokyo
     title: Golden Hour Street
     title_zh: 黄昏街角
+
+  - src: /assets/images/photography/hk-central-fog.jpg
+    place: hong-kong
+    title: Central in the Mist
+    title_zh: 雾雨中的香港中环
+
+  - src: /assets/images/photography/hk-star-ferry.jpg
+    place: hong-kong
+    title: Star Ferry
+    title_zh: 天星小轮
+
+  - src: /assets/images/photography/curved-cafe-overhead.jpg
+    place: tokyo
+    title: The Curved Café
+    title_zh: 弧形咖啡馆俯拍
+    caption: A scene straight out of Detective Conan.
+    caption_zh: 柯南同款取景地。
