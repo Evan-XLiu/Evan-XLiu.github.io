@@ -62,8 +62,8 @@ photos:
 
   - src: /assets/images/photography/tokyo-street.jpg
     place: tokyo
-    title: Golden Hour Street
-    title_zh: 黄昏街角
+    title: Tokyo Street
+    title_zh: 东京街头
 
   - src: /assets/images/photography/hk-central-fog.jpg
     place: hong-kong
@@ -84,10 +84,8 @@ photos:
 
   - src: /assets/images/photography/tokyo-omoide-yokocho.jpg
     place: tokyo
-    title: Lantern Alley
-    title_zh: 灯笼下的小巷
-    caption: Omoide Yokocho (Memory Lane), Shinjuku.
-    caption_zh: 新宿思い出横丁。
+    title: Omoide Yokocho, Shinjuku
+    title_zh: 新宿思い出横丁
 
   - src: /assets/images/photography/tokyo-kabukicho.jpg
     place: tokyo
@@ -96,19 +94,17 @@ photos:
 
   - src: /assets/images/photography/kamakura-slam-dunk-crossing.jpg
     place: kamakura
-    title: Waiting for Sakuragi
-    title_zh: 在这儿等樱木花道
+    title: Kamakura-Kokomae Crossing
+    title_zh: 镰仓高校前道口
     caption: The railroad crossing from Slam Dunk.
     caption_zh: 《灌篮高手》取景地。
 
   - src: /assets/images/photography/lake-red-roadster.jpg
     place: kamakura
-    title: A Splash of Red
-    title_zh: 雨天里的一抹红
+    title: Mazda MX-5
+    title_zh: 马自达 MX-5
 
   - src: /assets/images/photography/kamakura-fuji-from-the-beach.jpg
     place: kamakura
-    title: Fuji Says Hi
-    title_zh: 富士山在海那边
-    caption: Mt. Fuji, seen from the beach in Kamakura.
-    caption_zh: 在镰仓海边看到的富士山。
+    title: Mt. Fuji from Kamakura
+    title_zh: 在镰仓看富士山
