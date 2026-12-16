@@ -13,6 +13,9 @@ places:
   - slug: england
     name: England
     name_zh: 英格兰
+  - slug: kamakura
+    name: Kamakura
+    name_zh: 镰仓
 
 photos:
   - src: /assets/images/photography/tokyo-skytree-rainbow.jpg
@@ -78,3 +81,34 @@ photos:
     title_zh: 六本木国立新美术馆
     caption: Salon de Thé Rond, the floating round café inside The National Art Center, Tokyo (Roppongi). A real-life setting in Your Name.
     caption_zh: 六本木国立新美术馆里的悬空圆形咖啡厅 Salon de Thé Rond，《你的名字》取景地。
+
+  - src: /assets/images/photography/tokyo-omoide-yokocho.jpg
+    place: tokyo
+    title: Lantern Alley
+    title_zh: 灯笼下的小巷
+    caption: Omoide Yokocho (Memory Lane), Shinjuku.
+    caption_zh: 新宿思い出横丁。
+
+  - src: /assets/images/photography/tokyo-shinjuku-dusk.jpg
+    place: tokyo
+    title: Shinjuku, After Work
+    title_zh: 下班时间的新宿
+
+  - src: /assets/images/photography/kamakura-slam-dunk-crossing.jpg
+    place: kamakura
+    title: Waiting for Sakuragi
+    title_zh: 在这儿等樱木花道
+    caption: The railroad crossing from Slam Dunk.
+    caption_zh: 《灌篮高手》取景地。
+
+  - src: /assets/images/photography/lake-red-roadster.jpg
+    place: kamakura
+    title: A Splash of Red
+    title_zh: 雨天里的一抹红
+
+  - src: /assets/images/photography/kamakura-fuji-from-the-beach.jpg
+    place: kamakura
+    title: Fuji Says Hi
+    title_zh: 富士山在海那边
+    caption: Mt. Fuji, seen from the beach in Kamakura.
+    caption_zh: 在镰仓海边看到的富士山。
