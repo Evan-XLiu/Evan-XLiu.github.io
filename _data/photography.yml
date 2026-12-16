@@ -89,10 +89,10 @@ photos:
     caption: Omoide Yokocho (Memory Lane), Shinjuku.
     caption_zh: 新宿思い出横丁。
 
-  - src: /assets/images/photography/tokyo-shinjuku-dusk.jpg
+  - src: /assets/images/photography/tokyo-kabukicho.jpg
     place: tokyo
-    title: Shinjuku, After Work
-    title_zh: 下班时间的新宿
+    title: Kabukicho
+    title_zh: 歌舞伎町
 
   - src: /assets/images/photography/kamakura-slam-dunk-crossing.jpg
     place: kamakura
